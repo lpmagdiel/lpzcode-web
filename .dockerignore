@@ -1,0 +1,11 @@
+node_modules
+build
+.svelte-kit
+.git
+.gitignore
+LICENSE
+README.md
+Dockerfile
+.dockerignore
+.vscode
+*.md
