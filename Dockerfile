@@ -3,15 +3,19 @@
 # ---- Build stage ----
 FROM node:20-alpine AS build
 
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
 WORKDIR /app
 
 # Install dependencies (cache layer)
-COPY package.json package-lock.json* ./
-RUN npm ci --no-audit --no-fund
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
 # Build the static site
 COPY . .
-RUN npm run build
+RUN pnpm run build
 
 # ---- Runtime stage ----
 FROM nginx:alpine
