@@ -62,20 +62,32 @@
 	<div class="container categories">
 		<div class="cat">
 			<div class="cat-label mono">{d.skills.languages}</div>
-			<div class="cat-list">
-				{#each portfolio.skills.languages as item (item)}<span class="chip">{item}</span>{/each}
+			<div class="cat-viewport" aria-label={d.skills.languages}>
+				<Marquee border={false} padding={false} speed={50} direction="left">
+					<div class="chip-group">
+						{#each portfolio.skills.languages as item (item)}<span class="chip">{item}</span>{/each}
+					</div>
+				</Marquee>
 			</div>
 		</div>
 		<div class="cat">
 			<div class="cat-label mono">{d.skills.frameworks}</div>
-			<div class="cat-list">
-				{#each portfolio.skills.frameworks as item (item)}<span class="chip">{item}</span>{/each}
+			<div class="cat-viewport" aria-label={d.skills.frameworks}>
+				<Marquee border={false} padding={false} speed={45} direction="right">
+					<div class="chip-group">
+						{#each portfolio.skills.frameworks as item (item)}<span class="chip">{item}</span>{/each}
+					</div>
+				</Marquee>
 			</div>
 		</div>
 		<div class="cat">
 			<div class="cat-label mono">{d.skills.tools}</div>
-			<div class="cat-list">
-				{#each portfolio.skills.tools as item (item)}<span class="chip">{item}</span>{/each}
+			<div class="cat-viewport" aria-label={d.skills.tools}>
+				<Marquee border={false} padding={false} speed={55} direction="left">
+					<div class="chip-group">
+						{#each portfolio.skills.tools as item (item)}<span class="chip">{item}</span>{/each}
+					</div>
+				</Marquee>
 			</div>
 		</div>
 	</div>
@@ -124,6 +136,7 @@
 		gap: var(--space-lg);
 		padding-block: var(--space-md);
 		border-top: 1px solid var(--color-line);
+		align-items: center;
 	}
 
 	.cat-label {
@@ -132,10 +145,30 @@
 		padding-top: var(--space-2xs);
 	}
 
-	.cat-list {
+	.cat-viewport {
+		overflow: hidden;
+		width: 100%;
+		mask-image: linear-gradient(
+			to right,
+			transparent 0,
+			#000 var(--space-md),
+			#000 calc(100% - var(--space-md)),
+			transparent 100%
+		);
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0,
+			#000 var(--space-md),
+			#000 calc(100% - var(--space-md)),
+			transparent 100%
+		);
+	}
+
+	.chip-group {
 		display: flex;
-		flex-wrap: wrap;
 		gap: var(--space-xs);
+		padding-right: var(--space-xs);
+		flex: none;
 	}
 
 	.chip {
@@ -147,6 +180,7 @@
 		background: transparent;
 		border: 1px solid var(--color-line-strong);
 		border-radius: var(--radius);
+		white-space: nowrap;
 		transition:
 			color var(--dur-fast) var(--ease-soft),
 			border-color var(--dur-fast) var(--ease-soft),

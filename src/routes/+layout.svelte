@@ -21,7 +21,7 @@
 </script>
 
 <svelte:head>
-	<title>lpzcode — Portfolio</title>
+	<title>lpzstudio — Portfolio</title>
 </svelte:head>
 
 <a href="#work" class="skip-link">Skip to content</a>
