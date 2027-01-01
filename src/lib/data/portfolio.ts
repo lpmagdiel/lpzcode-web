@@ -26,7 +26,7 @@ export const portfolio = {
 	person: {
 		name: 'Magdiel López',
 		handle: 'lpzcode',
-		email: 'hello@lpzstudio.com'
+		email: 'lpzcode@yahoo.com'
 	},
 
 	about: {
