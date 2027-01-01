@@ -16,13 +16,13 @@ Portfolio editorial en SvelteKit con animaciones GSAP + Lenis, dark/light toggle
 ```
 src/
 ├── lib/
-│   ├── components/   Hero, About, Skills, Projects, Contact, Nav, Footer, Cursor, Marquee, ThemeToggle, LangToggle
+│   ├── components/   Hero, Projects, About, Skills, Contact, Nav, Footer, Marquee, ThemeToggle, LangToggle
 │   ├── data/         portfolio.ts (TODO el contenido editable)
 │   ├── i18n/         es.ts, en.ts, store con t() y toggle
 │   ├── stores/       theme, lenis
 │   └── utils/        motion helpers (GSAP, splitText)
 ├── routes/
-│   ├── +layout.svelte   → Nav + Cursor + contenido + Footer, init de Lenis
+│   ├── +layout.svelte   → Nav + contenido + Footer, init de Lenis
 │   ├── +layout.ts       → prerender = true
 │   └── +page.svelte     → todas las secciones (single-page)
 ├── app.css              → tokens, reset, fuentes
@@ -55,7 +55,7 @@ En Dokploy: crear servicio desde este repo, tipo Docker, puerto 80, sin env vars
 
 ## Cómo editar contenido
 
-Toda la info personal vive en **`src/lib/data/portfolio.ts`**. Solo cambia ese archivo.
+Toda la info personal vive en **`src/lib/data/portfolio.ts`**. Ahí están el proyecto destacado (`featured`), los actuales (`projects`) y los anteriores (`archive`), con sus textos en los dos idiomas. Las capturas del destacado están en `src/lib/assets/quesillo`.
 
 Las traducciones de strings UI están en **`src/lib/i18n/es.ts`** y **`en.ts`**.
 
@@ -69,10 +69,8 @@ Cada componente tiene su propio `onMount` con `gsap.context` que se cleanup auto
 
 - **Hero**: split-text reveal char-by-char al cargar
 - **Sections**: fade-up + clip-path con ScrollTrigger
-- **Skills**: 3 marquees infinitos a distintas velocidades y direcciones
-- **Projects**: stagger reveal de cada fila
-- **Contact**: magnetic effect sobre el email (sigue el cursor)
-- **Cursor**: dot + ring custom, mix-blend-mode difference
+- **Skills**: una banda infinita en CSS; se detiene con `prefers-reduced-motion`
+- **Projects**: cada bloque aparece al llegar a él
 - **Theme toggle**: view-transition circular
 
 ## Accesibilidad

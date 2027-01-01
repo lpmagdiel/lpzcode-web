@@ -8,11 +8,14 @@
 	--color-bg-elev: #131313;
 	--color-fg: #f5f5f0;
 	--color-fg-soft: #d4d4cc;
-	--color-muted: #6b6b66;
+	--color-muted: #8f8f88;
 	--color-line: rgba(245, 245, 240, 0.08);
 	--color-line-strong: rgba(245, 245, 240, 0.2);
 	--color-accent: #ff5b22;
 	--color-accent-soft: #ff8a5e;
+	/* accent for small text, and text on top of the accent */
+	--color-accent-text: #ff5b22;
+	--color-on-accent: #0a0a0a;
 
 	/* ========== TYPOGRAPHY ========== */
 	--font-display: 'Fraunces Variable', 'Times New Roman', serif;
@@ -43,12 +46,13 @@
 	--space-lg: 2rem;
 	--space-xl: 3.5rem;
 	--space-2xl: 6rem;
-	--space-3xl: 10rem;
+	--space-3xl: clamp(6rem, 12vw, 10rem);
 
 	/* ========== LAYOUT ========== */
 	--page-max: 1440px;
 	--gutter: clamp(1.25rem, 4vw, 3rem);
-	--radius: 2px;
+	--radius: 4px;
+	--radius-lg: 16px;
 	--border: 1px solid var(--color-line);
 
 	/* ========== MOTION ========== */
@@ -59,7 +63,7 @@
 	--dur-slow: 1.4s;
 
 	/* ========== Z-INDEX ========== */
-	--z-cursor: 9999;
+	--z-skip: 9999;
 	--z-nav: 100;
 	--z-overlay: 50;
 }
@@ -73,7 +77,8 @@
 	--color-line: rgba(10, 10, 10, 0.08);
 	--color-line-strong: rgba(10, 10, 10, 0.2);
 	--color-accent: #ff5b22;
-	--color-accent-soft: #e8491a;
+	--color-accent-soft: #ff7a4a;
+	--color-accent-text: #b8380a;
 }
 
 /* ========== RESET ========== */
@@ -212,20 +217,7 @@ ol {
 	mix-blend-mode: normal;
 }
 
-@media (hover: none) and (pointer: coarse) {
-	html.has-cursor,
-	html.has-cursor body {
-		cursor: auto;
-	}
-}
-
-/* ========== CUSTOM CURSOR ========== */
-html.has-cursor,
-html.has-cursor body {
-	cursor: none;
-}
-
-html.has-cursor a,
-html.has-cursor button {
-	cursor: none;
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 4px;
 }

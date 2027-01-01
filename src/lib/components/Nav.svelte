@@ -2,6 +2,7 @@
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
 	import { dict } from '$lib/i18n';
+	import { portfolio } from '$lib/data/portfolio';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import LangToggle from './LangToggle.svelte';
 
@@ -18,6 +19,10 @@
 		return () => window.removeEventListener('scroll', onScroll);
 	});
 
+	function onKeydown(e: KeyboardEvent) {
+		if (e.key === 'Escape') menuOpen = false;
+	}
+
 	function go(id: string) {
 		menuOpen = false;
 		const el = document.getElementById(id);
@@ -26,14 +31,16 @@
 	}
 </script>
 
-<header class="nav" class:scrolled aria-label="Site">
+<svelte:window onkeydown={onKeydown} />
+
+<header class={['nav', { scrolled, open: menuOpen }]}>
 	<div class="container nav-inner">
 		<a href="#top" class="brand" onclick={(e) => { e.preventDefault(); go('top'); }}>
 			<span class="brand-mark">l</span>
-			<span class="brand-name">{d.hero.eyebrow.split('—')[0].trim()}</span>
+			<span class="brand-name">{portfolio.person.handle}</span>
 		</a>
 
-		<nav class="links" aria-label="Primary">
+		<nav class="links" aria-label={d.nav.label}>
 			<button type="button" class="link mono" onclick={() => go('work')}>{d.nav.work}</button>
 			<button type="button" class="link mono" onclick={() => go('about')}>{d.nav.about}</button>
 			<button type="button" class="link mono" onclick={() => go('skills')}>{d.nav.skills}</button>
@@ -52,13 +59,13 @@
 			aria-label={menuOpen ? d.a11y.closeMenu : d.a11y.openMenu}
 			onclick={() => (menuOpen = !menuOpen)}
 		>
-			<span class="bar" class:open={menuOpen}></span>
-			<span class="bar" class:open={menuOpen}></span>
+			<span class={['bar', { open: menuOpen }]}></span>
+			<span class={['bar', { open: menuOpen }]}></span>
 		</button>
 	</div>
 
 	{#if menuOpen}
-		<div class="mobile-menu" role="dialog" aria-label="Menu">
+		<div class="mobile-menu">
 			<div class="container">
 				<button type="button" class="mobile-link" onclick={() => go('work')}>{d.nav.work}</button>
 				<button type="button" class="mobile-link" onclick={() => go('about')}>{d.nav.about}</button>
@@ -88,7 +95,11 @@
 		border-bottom: 1px solid transparent;
 	}
 
-	.nav.scrolled {
+	.nav.open {
+		background: var(--color-bg);
+	}
+
+	.nav.scrolled:not(.open) {
 		background: color-mix(in oklab, var(--color-bg) 85%, transparent);
 		backdrop-filter: blur(12px);
 		-webkit-backdrop-filter: blur(12px);
@@ -119,7 +130,7 @@
 		width: 28px;
 		height: 28px;
 		background: var(--color-accent);
-		color: var(--color-bg);
+		color: var(--color-on-accent);
 		font-family: var(--font-display);
 		font-size: 1rem;
 		font-style: italic;
@@ -223,8 +234,6 @@
 		display: flex;
 		gap: var(--space-lg);
 		margin-top: var(--space-lg);
-		padding-top: var(--space-md);
-		border-top: 1px solid var(--color-line);
 	}
 
 	@media (max-width: 768px) {

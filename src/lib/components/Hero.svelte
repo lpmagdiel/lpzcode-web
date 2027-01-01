@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { browser } from '$app/environment';
-	import { dict } from '$lib/i18n';
+	import { dict, lang } from '$lib/i18n';
 	import { loadGSAP, prefersReducedMotion, splitText } from '$lib/utils/motion';
 
 	let title1El: HTMLElement | undefined = $state();
 	let title2El: HTMLElement | undefined = $state();
-	let titleEmEl: HTMLElement | undefined = $state();
 	let subtitleEl: HTMLElement | undefined = $state();
 	let ctaEl: HTMLElement | undefined = $state();
 	let eyebrowEl: HTMLElement | undefined = $state();
-	let scrollHintEl: HTMLElement | undefined = $state();
 
 	let d = $derived($dict);
 
@@ -34,7 +32,6 @@
 		if (eyebrowEl) gsap.set(eyebrowEl, { opacity: 0, y: 20 });
 		if (subtitleEl) gsap.set(subtitleEl, { opacity: 0, y: 20 });
 		if (ctaEl) gsap.set(ctaEl.children, { opacity: 0, y: 16 });
-		if (scrollHintEl) gsap.set(scrollHintEl, { opacity: 0 });
 
 		const tl = gsap.timeline({ delay: 0.1 });
 
@@ -70,10 +67,6 @@
 			);
 		}
 
-		if (scrollHintEl) {
-			tl.to(scrollHintEl, { opacity: 1, duration: 0.6 }, 1.2);
-		}
-
 		cleanup = () => {
 			splits.forEach((s) => s.destroy());
 			tl.kill();
@@ -90,8 +83,11 @@
 		<div class="eyebrow mono" bind:this={eyebrowEl}>{d.hero.eyebrow}</div>
 
 		<h1 id="hero-title" class="title">
-			<span class="line"><span bind:this={title1El}>{d.hero.title1}</span></span>
-			<span class="line"><span bind:this={title2El}>{d.hero.title2}</span><em bind:this={titleEmEl} class="em">{d.hero.title2em}</em></span>
+			<!-- splitText replaces the text nodes, so the lines are rebuilt when the language changes -->
+			{#key $lang}
+				<span class="line"><span bind:this={title1El}>{d.hero.title1}</span></span>
+				<span class="line"><span bind:this={title2El}>{d.hero.title2}</span>{' '}<em class="em">{d.hero.title2em}</em></span>
+			{/key}
 		</h1>
 
 		<p class="subtitle" bind:this={subtitleEl}>
@@ -102,21 +98,16 @@
 			<a href="#work" class="btn primary">{d.hero.ctaWork}</a>
 			<a href="#contact" class="btn ghost">{d.hero.ctaContact}</a>
 		</div>
-
-		<div class="scroll-hint mono" bind:this={scrollHintEl}>
-			<span class="dot"></span>
-			Scroll
-		</div>
 	</div>
 </section>
 
 <style>
 	.hero {
 		position: relative;
-		min-height: 100svh;
+		min-height: 92svh;
 		display: flex;
 		align-items: center;
-		padding-top: var(--space-3xl);
+		padding-top: var(--space-2xl);
 		padding-bottom: var(--space-xl);
 	}
 
@@ -152,6 +143,9 @@
 	.line {
 		display: block;
 		overflow: hidden;
+		/* room for descenders (g, y, p) without changing the line spacing */
+		padding-bottom: 0.22em;
+		margin-bottom: -0.22em;
 	}
 
 	.line > span {
@@ -163,7 +157,6 @@
 		font-style: italic;
 		color: var(--color-accent);
 		font-weight: 400;
-		margin-left: 0.2em;
 		transform-origin: left center;
 	}
 
@@ -202,7 +195,7 @@
 
 	.btn.primary {
 		background: var(--color-accent);
-		color: var(--color-bg);
+		color: var(--color-on-accent);
 	}
 
 	.btn.primary:hover {
@@ -221,42 +214,13 @@
 		transform: translateY(-2px);
 	}
 
-	.scroll-hint {
-		position: absolute;
-		bottom: var(--space-xl);
-		left: var(--gutter);
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-xs);
-		color: var(--color-muted);
-		font-size: var(--fs-mono);
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wide);
-	}
-
-	.scroll-hint .dot {
-		width: 6px;
-		height: 6px;
-		background: var(--color-accent);
-		border-radius: 50%;
-		animation: pulse 2s ease-in-out infinite;
-	}
-
-	@keyframes pulse {
-		0%, 100% { opacity: 1; transform: scale(1); }
-		50% { opacity: 0.4; transform: scale(0.8); }
-	}
-
 	@media (max-width: 768px) {
 		.hero {
-			padding-top: var(--space-2xl);
+			min-height: 0;
+			padding-top: 8rem;
 		}
 		.subtitle {
 			font-size: var(--fs-body);
-		}
-		.scroll-hint {
-			position: static;
-			margin-top: var(--space-lg);
 		}
 	}
 </style>

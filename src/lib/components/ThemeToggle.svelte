@@ -16,7 +16,7 @@
 	<span class="track" data-theme={current} aria-hidden="true">
 		<span class="dot"></span>
 	</span>
-	<span class="label mono">{current === 'dark' ? 'Dark' : 'Light'}</span>
+	<span class="label mono">{current === 'dark' ? d.a11y.dark : d.a11y.light}</span>
 </button>
 
 <style>

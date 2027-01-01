@@ -7,31 +7,9 @@
 
 	let sectionEl: HTMLElement | undefined = $state();
 	let headerEl: HTMLElement | undefined = $state();
-	let emailWrapEl: HTMLElement | undefined = $state();
 	let socialsEl: HTMLElement | undefined = $state();
 
 	let d = $derived($dict);
-
-	function handleMove(e: MouseEvent) {
-		if (!emailWrapEl) return;
-		const rect = emailWrapEl.getBoundingClientRect();
-		const x = e.clientX - (rect.left + rect.width / 2);
-		const y = e.clientY - (rect.top + rect.height / 2);
-		const distance = Math.sqrt(x * x + y * y);
-		const radius = Math.max(rect.width, rect.height) * 0.6;
-
-		if (distance < radius) {
-			const strength = 0.25;
-			emailWrapEl.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
-		} else {
-			emailWrapEl.style.transform = 'translate(0, 0)';
-		}
-	}
-
-	function handleLeave() {
-		if (!emailWrapEl) return;
-		emailWrapEl.style.transform = 'translate(0, 0)';
-	}
 
 	let cleanup: (() => void) | undefined;
 
@@ -75,17 +53,7 @@
 			}
 		}, sectionEl);
 
-		const supportsHover = window.matchMedia('(hover: hover)').matches;
-		if (supportsHover) {
-			window.addEventListener('mousemove', handleMove);
-			emailWrapEl?.addEventListener('mouseleave', handleLeave);
-		}
-
-		cleanup = () => {
-			ctx.revert();
-			window.removeEventListener('mousemove', handleMove);
-			emailWrapEl?.removeEventListener('mouseleave', handleLeave);
-		};
+		cleanup = () => ctx.revert();
 	});
 
 	onDestroy(() => {
@@ -105,8 +73,6 @@
 			<a
 				class="email"
 				href={`mailto:${portfolio.person.email}`}
-				bind:this={emailWrapEl}
-				data-magnetic
 			>
 				<span class="email-text">{portfolio.person.email}</span>
 				<span class="email-arrow">↗</span>
@@ -136,7 +102,6 @@
 <style>
 	.contact {
 		padding-block: var(--space-3xl);
-		min-height: 80vh;
 		display: flex;
 		align-items: center;
 	}
@@ -175,7 +140,7 @@
 
 	.email-wrap {
 		position: relative;
-		margin-block: var(--space-2xl);
+		margin-block: var(--space-xl);
 		padding-block: var(--space-xl);
 		border-block: 1px solid var(--color-line);
 		text-align: center;
@@ -191,7 +156,6 @@
 		font-style: italic;
 		letter-spacing: -0.02em;
 		transition: color var(--dur-fast) var(--ease-soft);
-		will-change: transform;
 		text-align: center;
 	}
 

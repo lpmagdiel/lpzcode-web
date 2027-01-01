@@ -3,9 +3,9 @@
 	import { onMount, onDestroy } from 'svelte';
 	import { browser } from '$app/environment';
 	import { initLenis, destroyLenis } from '$lib/stores/lenis';
+	import { dict } from '$lib/i18n';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
-	import Cursor from '$lib/components/Cursor.svelte';
 
 	let { children } = $props();
 
@@ -21,14 +21,20 @@
 </script>
 
 <svelte:head>
-	<title>lpzstudio — Portfolio</title>
+	<title>{$dict.meta.title}</title>
+	<meta name="description" content={$dict.meta.description} />
+	<link rel="canonical" href="https://lpzcode.online/" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://lpzcode.online/" />
+	<meta property="og:title" content={$dict.meta.title} />
+	<meta property="og:description" content={$dict.meta.description} />
+	<meta property="og:image" content="https://lpzcode.online/og.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
-<a href="#work" class="skip-link">Skip to content</a>
+<a href="#main" class="skip-link">{$dict.nav.skip}</a>
 
 <Nav />
-
-<Cursor />
 
 <main id="main">
 	{@render children()}
@@ -45,9 +51,9 @@
 		left: var(--gutter);
 		top: var(--space-sm);
 		background: var(--color-accent);
-		color: var(--color-bg);
+		color: var(--color-on-accent);
 		padding: var(--space-2xs) var(--space-sm);
-		z-index: var(--z-cursor);
+		z-index: var(--z-skip);
 	}
 
 	main {

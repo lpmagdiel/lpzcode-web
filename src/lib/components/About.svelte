@@ -109,7 +109,7 @@
 				{#each portfolio.about.highlights as stat, i (i)}
 					<div class="stat" bind:this={statEls[i]}>
 						<div class="stat-value">{stat.value}</div>
-						<div class="stat-label mono">{$lang === 'es' ? stat.label_es : stat.label_en}</div>
+						<div class="stat-label mono">{stat.label[$lang]}</div>
 					</div>
 				{/each}
 			</div>
@@ -152,7 +152,7 @@
 		letter-spacing: -0.03em;
 		color: var(--color-fg);
 		margin-bottom: var(--space-xl);
-		max-width: 16ch;
+		max-width: 18ch;
 		clip-path: inset(var(--reveal, 0%) 0 0 0);
 	}
 
@@ -174,7 +174,7 @@
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: var(--space-md);
-		margin-top: var(--space-2xl);
+		margin-top: var(--space-xl);
 		padding-top: var(--space-lg);
 		border-top: 1px solid var(--color-line);
 	}
@@ -187,7 +187,7 @@
 
 	.stat-value {
 		font-family: var(--font-display);
-		font-size: clamp(2rem, 5vw, 4rem);
+		font-size: clamp(2rem, 4vw, 3.5rem);
 		line-height: 1;
 		color: var(--color-accent);
 		font-style: italic;

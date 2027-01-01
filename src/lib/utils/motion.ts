@@ -8,7 +8,7 @@ type SplitTextConfig = {
 
 /**
  * SplitText lightweight reimpl — wraps each char/word in a span with display:inline-block
- * preserving whitespace via non-breaking spaces for chars mode.
+ * keeping whole words together in chars mode.
  * Avoids pulling the GSAP SplitText plugin (which requires Club GSAP).
  */
 export function splitText(
@@ -20,9 +20,13 @@ export function splitText(
 	const text = node.textContent ?? '';
 
 	if (type === 'chars') {
-		const chars = [...text].map((c) => {
-			if (c === ' ') return '<span class="char" style="display:inline-block">&nbsp;</span>';
-			return `<span class="char" style="display:inline-block">${c}</span>`;
+		// Keep each word together so lines only break at spaces
+		const chars = text.split(/(\s+)/).map((w) => {
+			if (!w.trim()) return w;
+			const inner = [...w]
+				.map((c) => `<span class="char" style="display:inline-block">${c}</span>`)
+				.join('');
+			return `<span style="display:inline-block;white-space:nowrap">${inner}</span>`;
 		});
 		node.innerHTML = chars.join('');
 	} else if (type === 'words') {
